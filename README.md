@@ -33,3 +33,4 @@ xdg-open index.html   # Linux
 ## Heuristic
 
 A* uses **Manhattan distance** — the sum of how far each tile is from its goal position (horizontally + vertically).
+"# puzzle-solver-site" 
