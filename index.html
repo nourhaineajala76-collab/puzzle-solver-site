@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8-Puzzle Solver — BFS, DFS & A*</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">8-Puzzle<span>AI</span></div>
+      <nav>
+        <a href="#solver">Solver</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>8-Puzzle Solver</h1>
+      <p class="hero-sub">Visualize BFS, DFS, and A* solving the classic sliding tile puzzle — step by step.</p>
+    </section>
+
+    <section id="solver" class="solver-section">
+
+      <div class="boards-row">
+        <div class="board-card">
+          <div class="board-label">Start State</div>
+          <div class="grid" id="start-grid"></div>
+        </div>
+        <div class="board-card current-card">
+          <div class="board-label">Current State</div>
+          <div class="grid" id="current-grid"></div>
+          <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+        </div>
+        <div class="board-card">
+          <div class="board-label">Goal State</div>
+          <div class="grid" id="goal-grid"></div>
+        </div>
+      </div>
+
+      <div class="controls-card">
+        <div class="controls-row">
+          <div class="algo-group">
+            <span class="group-label">Algorithm</span>
+            <div class="algo-buttons">
+              <button class="algo-btn active" data-algo="BFS" onclick="selectAlgo('BFS', this)">BFS</button>
+              <button class="algo-btn" data-algo="DFS" onclick="selectAlgo('DFS', this)">DFS</button>
+              <button class="algo-btn" data-algo="A*" onclick="selectAlgo('A*', this)">A*</button>
+            </div>
+          </div>
+          <div class="speed-group">
+            <span class="group-label">Speed</span>
+            <input type="range" min="1" max="5" value="3" step="1" id="speed-slider" />
+            <span class="speed-label" id="speed-label">3×</span>
+          </div>
+          <div class="action-group">
+            <button class="btn-run" id="run-btn" onclick="runSolver()">▶ Run</button>
+            <button class="btn-reset" onclick="resetAll()">↺ Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Algorithm</div>
+          <div class="stat-value" id="stat-algo">BFS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Steps</div>
+          <div class="stat-value" id="stat-steps">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Nodes Explored</div>
+          <div class="stat-value" id="stat-nodes">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Time (ms)</div>
+          <div class="stat-value" id="stat-time">—</div>
+        </div>
+      </div>
+
+      <div class="log-box" id="log-box">
+        <div class="log-line info">Ready — select an algorithm and press Run.</div>
+      </div>
+
+      <div class="comparison-card">
+        <div class="section-title">Algorithm Comparison</div>
+        <table class="comp-table">
+          <thead>
+            <tr><th>Algorithm</th><th>Steps</th><th>Nodes Explored</th><th>Time (ms)</th><th>Optimal?</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="algo-tag bfs">BFS</span></td>
+              <td id="c-bfs-steps">—</td><td id="c-bfs-nodes">—</td><td id="c-bfs-time">—</td>
+              <td><span class="badge green">Yes</span></td>
+            </tr>
+            <tr>
+              <td><span class="algo-tag dfs">DFS</span></td>
+              <td id="c-dfs-steps">—</td><td id="c-dfs-nodes">—</td><td id="c-dfs-time">—</td>
+              <td><span class="badge red">No</span></td>
+            </tr>
+            <tr>
+              <td><span class="algo-tag astar">A*</span></td>
+              <td id="c-astar-steps">—</td><td id="c-astar-nodes">—</td><td id="c-astar-time">—</td>
+              <td><span class="badge green">Yes</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="about" class="about-section">
+      <h2>How It Works</h2>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-icon bfs-icon">BFS</div>
+          <h3>Breadth-First Search</h3>
+          <p>Explores all nodes at the current depth before going deeper. Guarantees the shortest path but uses a lot of memory storing all frontier nodes.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon dfs-icon">DFS</div>
+          <h3>Depth-First Search</h3>
+          <p>Dives as deep as possible before backtracking. Very memory-efficient but does <em>not</em> guarantee the shortest solution — often finds longer paths.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon astar-icon">A*</div>
+          <h3>A* Search</h3>
+          <p>Uses a heuristic (Manhattan distance) to guide the search toward the goal. Optimal and much faster than BFS — the best of both worlds.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>8-Puzzle Solver · Built with BFS, DFS & A* · No libraries required</p>
+  </footer>
+
+  <script src="solver.js"></script>
+</body>
+</html>
